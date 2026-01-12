@@ -10,7 +10,7 @@ from natsort import natsorted
 from PIL import Image
 import numpy as np
 from torch.utils.data import Dataset, ConcatDataset, Subset
-from torch._utils import _accumulate
+from itertools import accumulate as _accumulate
 import torchvision.transforms as transforms
 
 
@@ -235,7 +235,6 @@ class RawDataset(Dataset):
         return self.nSamples
 
     def __getitem__(self, index):
-
         try:
             if self.opt.rgb:
                 img = Image.open(self.image_path_list[index]).convert('RGB')  # for color image
