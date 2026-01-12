@@ -39,14 +39,14 @@ def createDataset(inputPath, gtFile, outputPath, checkValid=True):
     cache = {}
     cnt = 1
 
-    with open(gtFile, 'r', encoding='utf-8') as data:
+    with open(gtFile, 'r') as data:
         datalist = data.readlines()
 
     nSamples = len(datalist)
     for i in range(nSamples):
-        imagePath, label = datalist[i].strip('\n').split('\t')
+        imagePath, label = datalist[i].strip('\n').split('.png')
         imagePath = os.path.join(inputPath, imagePath)
-
+        imagePath += '.png'
         # # only use alphanumeric data
         # if re.search('[^a-zA-Z0-9]', label):
         #     continue

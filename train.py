@@ -51,6 +51,7 @@ def train(opt):
             converter = CTCLabelConverter(opt.character)
     else:
         converter = AttnLabelConverter(opt.character)
+    print(f"\nATTN: |{converter.character}|\n")
     opt.num_class = len(converter.character)
 
     if opt.rgb:
@@ -81,9 +82,9 @@ def train(opt):
     if opt.saved_model != '':
         print(f'loading pretrained model from {opt.saved_model}')
         if opt.FT:
-            model.load_state_dict(torch.load(opt.saved_model), strict=False)
+            model.load_state_dict(torch.load(opt.saved_model,map_location='cpu'), strict=False)
         else:
-            model.load_state_dict(torch.load(opt.saved_model))
+            model.load_state_dict(torch.load(opt.saved_model,map_location='cpu'))
     print("Model:")
     print(model)
 
