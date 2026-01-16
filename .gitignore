@@ -207,4 +207,8 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+# ignore synthetic data folder
 synth_data/
+
+# don't ignore the requirements file
+!requirements.txt
